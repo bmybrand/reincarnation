@@ -770,18 +770,24 @@ body[data-service-layout="bookkeeping"] .svc-cycle { display: grid; grid-templat
   }
 }
 
-/* Homepage brand partnership: The Muslim App (ink + gold partner palette). */
+/* Homepage brand partnerships. Each partner band sets its own palette;
+   the default palette is The Muslim App (ink + gold). */
 .brand-partner {
   --partner-ink: #17181b;
-  --partner-gold: #e4b84a;
-  --partner-gold-text: #8a6a12;
+  --partner-accent-text: #8a6a12;
+  --partner-highlight: rgba(228, 184, 74, .45);
+  --partner-glow: rgba(228, 184, 74, .38);
+  --partner-glow-clear: rgba(228, 184, 74, 0);
+  --partner-wash: #faf5e6;
+  --partner-wash-clear: rgba(250, 245, 230, 0);
+  --partner-wash-at: 0% 45%;
   --partner-line: rgba(23, 24, 27, .12);
   position: relative;
   overflow: hidden;
   padding-block: clamp(5rem, 9vw, 9rem);
   color: var(--partner-ink);
   background:
-    radial-gradient(ellipse 60% 55% at 0% 0%, #faf5e6 0%, rgba(250, 245, 230, 0) 100%),
+    radial-gradient(ellipse 60% 55% at var(--partner-wash-at), var(--partner-wash) 0%, var(--partner-wash-clear) 100%),
     #fff;
 }
 
@@ -802,7 +808,7 @@ body[data-service-layout="bookkeeping"] .svc-cycle { display: grid; grid-templat
 
 .brand-partner__eyebrow {
   margin: 0 0 1.5rem;
-  color: var(--partner-gold-text);
+  color: var(--partner-accent-text);
   font-size: .76rem;
   font-weight: 750;
   letter-spacing: .14em;
@@ -858,7 +864,7 @@ body[data-service-layout="bookkeeping"] .svc-cycle { display: grid; grid-templat
 
 .brand-partner h2 strong {
   font-weight: 700;
-  background: linear-gradient(transparent 68%, rgba(228, 184, 74, .45) 68%);
+  background: linear-gradient(transparent 68%, var(--partner-highlight) 68%);
 }
 
 .brand-partner__lede {
@@ -889,7 +895,7 @@ body[data-service-layout="bookkeeping"] .svc-cycle { display: grid; grid-templat
 .brand-partner__features span {
   display: block;
   margin-bottom: 1.4rem;
-  color: var(--partner-gold-text);
+  color: var(--partner-accent-text);
   font-size: .7rem;
   font-weight: 750;
   letter-spacing: .12em;
@@ -956,7 +962,7 @@ body[data-service-layout="bookkeeping"] .svc-cycle { display: grid; grid-templat
   z-index: 0;
   inset: 4% 2% 30%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(228, 184, 74, .38), rgba(228, 184, 74, 0) 68%);
+  background: radial-gradient(circle, var(--partner-glow), var(--partner-glow-clear) 68%);
   filter: blur(8px);
   pointer-events: none;
 }
@@ -1000,5 +1006,73 @@ body[data-service-layout="bookkeeping"] .svc-cycle { display: grid; grid-templat
 @media (prefers-reduced-motion: reduce) {
   .brand-partner__stores a {
     transition: none;
+  }
+}
+
+/* Consecutive partner bands share one white run, so close the gap between them. */
+.brand-partner:has(+ .brand-partner) {
+  padding-bottom: clamp(3rem, 5vw, 5rem);
+}
+
+.brand-partner + .brand-partner {
+  padding-top: clamp(3rem, 5vw, 5rem);
+}
+
+/* Mirrored band: media on the left at desktop widths. */
+.brand-partner--reverse .brand-partner__shell {
+  grid-template-columns: minmax(18rem, .92fr) minmax(0, 1.08fr);
+}
+
+.brand-partner--reverse .brand-partner__media {
+  order: -1;
+}
+
+.brand-partner__lockup-wordmark {
+  display: block;
+  width: auto;
+  height: 2.6rem;
+}
+
+.brand-partner__note {
+  margin: 1.5rem 0 0;
+  color: rgba(23, 24, 27, .56);
+  font-size: .88rem;
+  line-height: 1.5;
+}
+
+/* ReComune palette: sky blue from the logo, deep blue from the app. */
+.brand-partner--recomune {
+  --partner-accent-text: #2563eb;
+  --partner-highlight: rgba(80, 164, 255, .32);
+  --partner-glow: rgba(110, 128, 255, .32);
+  --partner-glow-clear: rgba(110, 128, 255, 0);
+  --partner-wash: #eef5ff;
+  --partner-wash-clear: rgba(238, 245, 255, 0);
+  --partner-wash-at: 100% 50%;
+}
+
+.brand-partner--recomune .brand-partner__media {
+  width: min(100%, 21rem);
+}
+
+.brand-partner--recomune .brand-partner__media::before {
+  inset: 8% -22% 12%;
+}
+
+.brand-partner--recomune .brand-partner__media img {
+  filter: drop-shadow(0 1.5rem 2.5rem rgba(37, 99, 235, .18));
+}
+
+@media (max-width: 900px) {
+  .brand-partner--reverse .brand-partner__shell {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-partner--reverse .brand-partner__media {
+    order: 0;
+  }
+
+  .brand-partner--recomune .brand-partner__media {
+    width: min(62vw, 17rem);
   }
 }
