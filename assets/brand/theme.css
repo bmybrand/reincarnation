@@ -769,3 +769,236 @@ body[data-service-layout="bookkeeping"] .svc-cycle { display: grid; grid-templat
     overflow: visible;
   }
 }
+
+/* Homepage brand partnership: The Muslim App (ink + gold partner palette). */
+.brand-partner {
+  --partner-ink: #17181b;
+  --partner-gold: #e4b84a;
+  --partner-gold-text: #8a6a12;
+  --partner-line: rgba(23, 24, 27, .12);
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(5rem, 9vw, 9rem);
+  color: var(--partner-ink);
+  background:
+    radial-gradient(ellipse 60% 55% at 0% 0%, #faf5e6 0%, rgba(250, 245, 230, 0) 100%),
+    #fff;
+}
+
+.brand-partner *,
+.brand-partner *::before,
+.brand-partner *::after {
+  box-sizing: border-box;
+}
+
+.brand-partner__shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(18rem, .92fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+  width: min(90rem, calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+.brand-partner__eyebrow {
+  margin: 0 0 1.5rem;
+  color: var(--partner-gold-text);
+  font-size: .76rem;
+  font-weight: 750;
+  letter-spacing: .14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.brand-partner__lockup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .9rem 1.1rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.brand-partner__lockup-ours {
+  display: block;
+  width: auto;
+  height: 2.1rem;
+}
+
+.brand-partner__lockup-x {
+  color: rgba(23, 24, 27, .4);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.brand-partner__lockup-theirs {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -.01em;
+}
+
+.brand-partner__lockup-theirs img {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: .65rem;
+  box-shadow: 0 .4rem 1rem rgba(23, 24, 27, .18);
+}
+
+.brand-partner h2 {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.3rem, 4.6vw, 4.6rem);
+  font-weight: 500;
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+
+.brand-partner h2 strong {
+  font-weight: 700;
+  background: linear-gradient(transparent 68%, rgba(228, 184, 74, .45) 68%);
+}
+
+.brand-partner__lede {
+  max-width: 38rem;
+  margin: 1.5rem 0 0;
+  color: rgba(23, 24, 27, .72);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.brand-partner__features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 1px;
+  list-style: none;
+  border-radius: 1rem;
+  background: var(--partner-line);
+  overflow: hidden;
+}
+
+.brand-partner__features li {
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+  background: #fff;
+}
+
+.brand-partner__features span {
+  display: block;
+  margin-bottom: 1.4rem;
+  color: var(--partner-gold-text);
+  font-size: .7rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+}
+
+.brand-partner__features h3 {
+  margin: 0 0 .4rem;
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.brand-partner__features p {
+  margin: 0;
+  color: rgba(23, 24, 27, .66);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+.brand-partner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+}
+
+.brand-partner__stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.brand-partner__stores a {
+  display: block;
+  border-radius: .55rem;
+  transition: transform .2s ease;
+}
+
+.brand-partner__stores a:hover {
+  transform: translateY(-2px);
+}
+
+.brand-partner__stores a:focus-visible {
+  outline: 2px solid var(--partner-ink);
+  outline-offset: 3px;
+}
+
+.brand-partner__stores img {
+  display: block;
+  width: auto;
+  height: 2.75rem;
+}
+
+.brand-partner__media {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 34rem);
+}
+
+.brand-partner__media::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 4% 2% 30%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(228, 184, 74, .38), rgba(228, 184, 74, 0) 68%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.brand-partner__media img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .brand-partner__shell {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-partner__media {
+    width: min(80vw, 26rem);
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-partner__shell {
+    width: min(100% - 2rem, 90rem);
+  }
+
+  .brand-partner__features {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-partner__features span {
+    margin-bottom: .7rem;
+  }
+
+  .brand-partner__actions .btn-primary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-partner__stores a {
+    transition: none;
+  }
+}
